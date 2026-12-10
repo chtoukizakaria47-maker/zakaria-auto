@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zakaria Auto</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:dark;--bg:#0b0c0e;--panel:#151619;--panel-soft:#1c1d21;--gold:#d8b15c;--gold-bright:#f0d48d;--muted:#a9a9ad;--line:#34353a;--green:#25d366}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:var(--bg);color:#f7f5ef;line-height:1.55}
+button,input,select{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+header{position:sticky;top:0;z-index:10;padding:15px 7%;display:flex;justify-content:space-between;align-items:center;gap:22px;background:#090a0cee;border-bottom:1px solid #ffffff10;backdrop-filter:blur(16px)}
+.brand-lockup{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+.brand-mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;color:var(--gold);font-size:19px;font-weight:800}
+.logo{font-size:19px;font-weight:800;letter-spacing:2px;color:#fff}
+.logo small{display:block;color:var(--gold);font-size:9px;letter-spacing:3px}
+.header-actions,.main-nav{display:flex;align-items:center;gap:24px}
+.main-nav a{color:#d8d6d0;text-decoration:none;font-size:14px;transition:color .2s}
+.main-nav a:hover{color:var(--gold-bright)}
+.language-switch{display:flex;align-items:center;gap:4px;padding:4px;border:1px solid #34353a;border-radius:30px;background:#151619}
+.language-switch button{padding:7px 10px;border:0;border-radius:20px;background:transparent;color:#aaa;cursor:pointer;font-size:12px}
+.language-switch button.active{background:var(--gold);color:#17130a;font-weight:700}
+.hero{position:relative;display:flex;align-items:center;min-height:510px;padding:82px 8% 135px;background:linear-gradient(90deg,rgba(8,9,10,.94) 0%,rgba(8,9,10,.7) 48%,rgba(8,9,10,.15) 100%),url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1800') center 58%/cover}
+.hero-content{max-width:670px}
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:18px;color:var(--gold-bright);font-size:12px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase}
+.eyebrow:before{content:"";width:32px;height:1px;background:var(--gold)}
+.hero h1{max-width:650px;margin-bottom:18px;font-size:clamp(38px,5.6vw,68px);line-height:1.08;letter-spacing:-1.7px}
+.hero h1 strong{color:var(--gold-bright);font-weight:inherit}
+.hero p{max-width:510px;margin-bottom:28px;color:#d0d0ce;font-size:17px}
+.gold-link,.gold-button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border:1px solid var(--gold);border-radius:5px;background:var(--gold);color:#17130a;text-decoration:none;font-weight:750;cursor:pointer;transition:background .2s,transform .2s}
+.gold-link:hover,.gold-button:hover{transform:translateY(-1px);background:var(--gold-bright)}
+.search-shell{position:relative;z-index:2;width:min(1120px,86%);margin:-78px auto 0;padding:25px;background:#151619;border:1px solid #ffffff12;border-radius:12px;box-shadow:0 24px 70px #0008}
+.search-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px}
+.search-heading h2{font-size:16px}
+.search-heading span{color:var(--muted);font-size:12px}
+.search{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:11px}
+.search-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.search-field label{color:#c8c6c0;font-size:11px;font-weight:700}
+.search-field input,.search-field select,.form-field input,.form-field select{width:100%;min-width:0;height:46px;padding:0 12px;border:1px solid var(--line);border-radius:5px;background:#0f1012;color:#f5f3ed;outline:none}
+.search-field input:focus,.search-field select:focus,.form-field input:focus,.form-field select:focus{border-color:var(--gold)}
+.search-field input::placeholder,.form-field input::placeholder{color:#83848a}
+.search-field.search-wide{grid-column:span 2}
+.search-button{align-self:end;width:100%;height:46px}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;padding:0 8%;margin:76px 0 24px}
+.section-heading h2,.publish-heading h2{font-size:clamp(25px,3vw,34px);line-height:1.15}
+.section-heading p,.publish-heading p{margin-top:7px;color:var(--muted);font-size:14px}
+.results-count{color:var(--gold-bright);font-size:13px;white-space:nowrap}
+.cars{padding:0 8% 78px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.card{overflow:hidden;border:1px solid #ffffff12;border-radius:9px;background:var(--panel);transition:transform .22s,border-color .22s,box-shadow .22s}
+.card:hover{transform:translateY(-4px);border-color:#d8b15c66;box-shadow:0 18px 44px #0005}
+.photo-gallery{position:relative;background:#111}
+.photo-gallery .gallery-main{display:block;width:100%;height:224px;object-fit:cover}
+.photo-thumbnails{position:absolute;inset:auto 0 0;display:flex;gap:6px;padding:8px 10px;background:linear-gradient(transparent,#0009);overflow-x:auto}
+.photo-thumbnail{flex:0 0 48px;padding:0;border:2px solid transparent;border-radius:4px;background:transparent;overflow:hidden;cursor:pointer}
+.photo-thumbnail[aria-pressed="true"]{border-color:var(--gold)}
+.photo-thumbnail img{display:block;width:100%;height:32px;object-fit:cover}
+.info{padding:17px}
+.card-topline{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.info h3{font-size:18px;line-height:1.25}
+.car-fuel{padding:4px 8px;border:1px solid #ffffff17;border-radius:30px;color:#c9c7c1;font-size:10px;white-space:nowrap}
+.car-location{display:flex;align-items:center;gap:7px;margin:12px 0 15px;color:var(--muted);font-size:13px}
+.car-location span{color:var(--gold)}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:13px;border-top:1px solid #ffffff12}
+.price{color:var(--gold-bright);font-size:20px;font-weight:800;white-space:nowrap}
+.whatsapp-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:0 12px;border-radius:5px;background:var(--green);color:#062512;text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap;transition:filter .2s}
+.whatsapp-link:hover{filter:brightness(1.08)}
+.empty-results{grid-column:1/-1;padding:44px 20px;border:1px dashed var(--line);border-radius:9px;color:var(--muted);text-align:center}
+.publish{padding:70px 8% 82px;background:linear-gradient(135deg,#141517,#0e0f11)}
+.publish-inner{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:50px;align-items:start;max-width:1120px;margin:auto}
+.publish-heading{position:sticky;top:105px;padding-top:12px}
+.publish-heading .eyebrow{margin-bottom:13px}
+.publish-heading p{max-width:340px;line-height:1.8}
+.publish-heading .publish-note{margin-top:22px;padding-left:14px;border-left:2px solid var(--gold);color:#d4d0c4;font-size:13px}
+.form-card{padding:26px;border:1px solid #ffffff16;border-radius:9px;background:#191a1d;box-shadow:0 20px 60px #0004}
+.form-card form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-field{display:flex;flex-direction:column;gap:7px;min-width:0;color:#d2d0ca;font-size:12px;font-weight:700}
+.form-field input,.form-field select{font-size:14px}
+.form-field.full,.file-upload,.photo-preview,.upload-help,.photo-controls,.form-card form>.gold-button,.form-message{grid-column:1/-1}
+.file-upload{display:grid;gap:8px;padding:15px;border:1px dashed #555761;border-radius:6px;background:#121315;color:#eee;cursor:pointer}
+.file-upload:hover{border-color:var(--gold)}
+.file-upload strong{font-size:13px}
+.file-upload span,.upload-help{color:var(--muted);font-size:12px}
+.file-upload input[type="file"]{width:100%;min-width:0;color:#bbb;font-size:12px}
+.file-upload input[type="file"]::file-selector-button{padding:8px 12px;margin-inline-end:10px;border:0;border-radius:4px;background:var(--gold);color:#17130a;font-weight:700;cursor:pointer}
+.photo-preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:9px}
+.preview-item{overflow:hidden;border:1px solid var(--line);border-radius:6px;background:#111}
+.preview-item img{display:block;width:100%;height:72px;object-fit:cover}
+.preview-item span{display:block;padding:5px;color:#bbb;text-align:center;font-size:11px}
+.upload-help{margin-top:-7px}
+.photo-controls{display:flex;justify-content:flex-end}
+.photo-controls[hidden]{display:none}
+.photo-controls button{padding:7px 11px;border:1px solid var(--line);border-radius:4px;background:#27282c;color:#eee;font-size:11px;cursor:pointer}
+.form-card button:disabled{opacity:.6;cursor:wait}
+.form-message{min-height:20px;color:var(--gold-bright);text-align:center;font-size:13px}
+footer{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 8%;background:#08090a;color:#aaa;font-size:12px}
+footer a{color:var(--gold-bright);text-decoration:none}
+[dir="rtl"] body{font-family:Tahoma,Arial,sans-serif}
+[dir="rtl"] .main-nav,[dir="rtl"] .header-actions{direction:rtl}
+[dir="rtl"] .hero{background-image:linear-gradient(270deg,rgba(8,9,10,.94) 0%,rgba(8,9,10,.7) 48%,rgba(8,9,10,.15) 100%),url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1800')}
+[dir="rtl"] .publish-heading .publish-note{padding:0 14px 0 0;border-right:2px solid var(--gold);border-left:0}
+@media(max-width:900px){header{padding-inline:5%}.hero{min-height:460px;padding-inline:6%}.search-shell{width:90%}.search{grid-template-columns:repeat(3,minmax(0,1fr))}.search-field.search-wide{grid-column:span 2}.section-heading,.cars{padding-inline:6%}.publish-inner{grid-template-columns:1fr;gap:22px}.publish-heading{position:static}.publish-heading p{max-width:620px}.publish{padding-inline:6%}footer{padding-inline:6%}}
+@media(max-width:600px){header{flex-wrap:wrap;padding:12px 5%;gap:12px}.brand-mark{width:36px;height:36px;font-size:16px}.logo{font-size:16px}.logo small{font-size:8px}.header-actions{width:100%;flex-wrap:wrap;justify-content:space-between;gap:10px}.main-nav{order:2;width:100%;justify-content:space-between;gap:10px;padding-top:8px;border-top:1px solid #ffffff12}.main-nav a{font-size:12px}.language-switch button{padding:6px 8px}.hero{min-height:445px;padding:60px 6% 115px;background-position:58% center}.hero h1{font-size:42px}.hero p{font-size:15px}.search-shell{width:92%;margin-top:-65px;padding:17px}.search-heading{align-items:flex-start;flex-direction:column;gap:2px}.search{grid-template-columns:1fr 1fr}.search-field.search-wide{grid-column:1/-1}.section-heading{align-items:flex-start;flex-direction:column;margin-top:58px}.cars{grid-template-columns:1fr;padding-bottom:58px}.photo-gallery .gallery-main{height:230px}.publish{padding:55px 5% 62px}.form-card{padding:19px}.form-card form{grid-template-columns:1fr}.form-field.full,.file-upload,.photo-preview,.upload-help,.photo-controls,.form-card form>.gold-button,.form-message{grid-column:1}.form-field input,.form-field select{height:45px}footer{align-items:flex-start;flex-direction:column;padding:22px 5%}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand-lockup" href="#" aria-label="Zakaria Auto">
+<span class="brand-mark" aria-hidden="true">Z</span>
+<span class="logo">ZAKARIA AUTO<small data-i18n="brandTagline">LE MARCHÉ AUTO DU MAROC</small></span>
+</a>
+<div class="header-actions">
+<nav class="main-nav" aria-label="Navigation principale">
+<a href="#" data-i18n="navHome">Accueil</a><a href="#cars" data-i18n="navCars">Annonces</a><a href="#publish" data-i18n="navPublish">Déposer une annonce</a>
+</nav>
+<div class="language-switch" role="group" data-i18n-aria-label="languageSelector" aria-label="Langue">
+<button id="langFr" type="button" class="active" aria-pressed="true">FR</button>
+<button id="langAr" type="button" aria-pressed="false">العربية</button>
+</div>
+</div>
+</header>
+
+<section class="hero">
+<div class="hero-content">
+<div class="eyebrow" data-i18n="heroEyebrow">L’AUTOMOBILE, AUTREMENT</div>
+<h1><span data-i18n="heroTitleStart">Trouvez votre</span> <strong data-i18n="heroTitleAccent">prochaine voiture</strong></h1>
+<p data-i18n="heroSubtitle">Des annonces soigneusement sélectionnées pour prendre la route en toute confiance, partout au Maroc.</p>
+<a class="gold-link" href="#cars"><span data-i18n="heroCta">Explorer les annonces</span><span aria-hidden="true">↗</span></a>
+</div>
+</section>
+
+<section class="search-shell" data-i18n-aria-label="searchTitle" aria-label="Recherche de voitures">
+<div class="search-heading">
+<h2 data-i18n="searchTitle">Trouvez la bonne voiture</h2>
+<span data-i18n="searchHint">Affinez votre recherche avec les filtres</span>
+</div>
+<div class="search">
+<div class="search-field search-wide">
+<label for="search" data-i18n="searchBrandLabel">Marque ou modèle</label>
+<input id="search" data-i18n-placeholder="searchPlaceholder" data-i18n-aria-label="searchPlaceholder" placeholder="Ex. BMW, Classe C...">
+</div>
+<div class="search-field">
+<label for="city" data-i18n="cityFilterLabel">Ville</label>
+<select id="city" data-i18n-aria-label="cityFilterLabel" aria-label="Ville"><option value=""></option></select>
+</div>
+<div class="search-field">
+<label for="fuelFilter" data-i18n="fuelFilterLabel">Carburant</label>
+<select id="fuelFilter" data-i18n-aria-label="fuelFilterLabel" aria-label="Carburant">
+<option value="" data-i18n="allFuels">Tous</option>
+<option value="Diesel" data-i18n="diesel">Diesel</option>
+<option value="Essence" data-i18n="petrol">Essence</option>
+<option value="Hybride" data-i18n="hybrid">Hybride</option>
+<option value="Électrique" data-i18n="electric">Électrique</option>
+</select>
+</div>
+<div class="search-field">
+<label for="minPrice" data-i18n="minPriceLabel">Prix min. (DH)</label>
+<input id="minPrice" type="number" min="0" inputmode="numeric" placeholder="0">
+</div>
+<div class="search-field">
+<label for="maxPrice" data-i18n="maxPriceLabel">Prix max. (DH)</label>
+<input id="maxPrice" type="number" min="0" inputmode="numeric" data-i18n-placeholder="priceAny" placeholder="Sans limite">
+</div>
+<button class="gold-button search-button" type="button" onclick="filterCars()"><span data-i18n="searchButton">Rechercher</span><span aria-hidden="true">⌕</span></button>
+</div>
+</section>
+
+<div class="section-heading">
+<div><h2 id="cars" data-i18n="listingsTitle">Nos annonces</h2><p data-i18n="listingsSubtitle">Des véhicules pour tous les projets et tous les budgets.</p></div>
+<span id="resultsCount" class="results-count" aria-live="polite"></span>
+</div>
+<section class="cars" id="carList">
+</section>
+
+<section class="publish" id="publish">
+<div class="publish-inner">
+<div class="publish-heading">
+<div class="eyebrow" data-i18n="sellerEyebrow">POUR LES VENDEURS</div>
+<h2 data-i18n="publishTitle">Votre voiture mérite d’être remarquée.</h2>
+<p data-i18n="publishSubtitle">Publiez votre annonce en quelques instants et présentez votre véhicule aux acheteurs partout au Maroc.</p>
+<p class="publish-note" data-i18n="publishNote">Ajoutez de belles photos et vos coordonnées WhatsApp pour recevoir des demandes sérieuses.</p>
+</div>
+<div class="form-card">
+<form id="carForm">
+<label class="form-field"><span data-i18n="brandLabel">Marque</span><input id="brand" data-i18n-placeholder="brandPlaceholder" data-i18n-aria-label="brandLabel" placeholder="Ex. BMW, Dacia..." required></label>
+<label class="form-field"><span data-i18n="modelLabel">Modèle</span><input id="model" data-i18n-placeholder="modelPlaceholder" data-i18n-aria-label="modelLabel" placeholder="Ex. Série 3, Logan..." required></label>
+<label class="form-field"><span data-i18n="priceLabel">Prix demandé (DH)</span><input id="price" type="number" min="1" step="1" inputmode="numeric" data-i18n-placeholder="pricePlaceholder" data-i18n-aria-label="priceLabel" placeholder="Ex. 145 000" required></label>
+<label class="form-field"><span data-i18n="cityLabel">Ville</span><input id="cityName" data-i18n-placeholder="cityPlaceholder" data-i18n-aria-label="cityLabel" placeholder="Ex. Casablanca" required></label>
+<label class="form-field"><span data-i18n="fuelLabel">Carburant</span>
+<select id="fuel" data-i18n-aria-label="fuelLabel" aria-label="Carburant">
+<option value="Diesel" data-i18n="diesel">Diesel</option><option value="Essence" data-i18n="petrol">Essence</option><option value="Hybride" data-i18n="hybrid">Hybride</option><option value="Électrique" data-i18n="electric">Électrique</option>
+</select>
+</label>
+<label class="form-field"><span data-i18n="whatsappLabel">WhatsApp vendeur (facultatif)</span><input id="whatsapp" type="tel" inputmode="tel" data-i18n-placeholder="whatsappPlaceholder" data-i18n-aria-label="whatsappLabel" placeholder="Ex. +212 6 12 34 56 78"></label>
+<label class="form-field full"><span data-i18n="photoUrlLabel">Lien de photo (facultatif)</span><input id="photo" type="url" data-i18n-placeholder="photoUrlPlaceholder" data-i18n-aria-label="photoUrlLabel" placeholder="https://..."></label>
+<label class="file-upload" for="photoFiles">
+<strong data-i18n="uploadTitle">Ajouter des photos depuis votre appareil</strong>
+<span data-i18n="uploadHint">Jusqu’à 3 photos • optimisées automatiquement</span>
+<input id="photoFiles" type="file" accept="image/*" multiple aria-describedby="photoHelp">
+</label>
+<div id="photoPreview" class="photo-preview" aria-live="polite"></div>
+<p id="photoHelp" class="upload-help" data-i18n="uploadHelp">Les photos sont enregistrées dans ce navigateur avec votre annonce.</p>
+<div id="photoControls" class="photo-controls" hidden><button id="clearPhotos" type="button" data-i18n="clearPhotos">Effacer les photos sélectionnées</button></div>
+<button id="publishButton" class="gold-button" type="submit" data-i18n="publishButton">Publier mon annonce</button>
+<p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+</form>
+</div>
+</div>
+</section>
+
+<footer id="contact"><span data-i18n="footerCopyright">© 2026 Zakaria Auto · Marketplace automobile au Maroc</span><a href="#cars" data-i18n="footerBack">Retour aux annonces ↑</a></footer>
+
+<script>
+const storageKey='zakariaAutoListings';
+const fallbackPhoto='https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600';
+const maxPhotos=3;
+let uploadedPhotos=[];
+let photoError='';
+let photoSelectionId=0;
+let currentLanguage='fr';
+const featuredCars=[
+  {brand:'Mercedes',model:'Classe C',fuel:'Diesel',city:'Casablanca',price:185000,photo:'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=900'},
+  {brand:'Porsche',model:'911',fuel:'Essence',city:'Rabat',price:650000,photo:'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900'},
+  {brand:'BMW',model:'Série 3',fuel:'Diesel',city:'Marrakech',price:220000,photo:'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=900'}
+];
+let allCars=featuredCars.slice();
+
+const translations={
+  fr:{
+    brandTagline:'LE MARCHÉ AUTO DU MAROC',navHome:'Accueil',navCars:'Annonces',navPublish:'Déposer une annonce',languageSelector:'Langue',
+    heroEyebrow:'L’AUTOMOBILE, AUTREMENT',heroTitleStart:'Trouvez votre',heroTitleAccent:'prochaine voiture',heroSubtitle:'Des annonces soigneusement sélectionnées pour prendre la route en toute confiance, partout au Maroc.',heroCta:'Explorer les annonces',
+    searchTitle:'Trouvez la bonne voiture',searchHint:'Affinez votre recherche avec les filtres',searchBrandLabel:'Marque ou modèle',searchPlaceholder:'Ex. BMW, Classe C...',cityFilterLabel:'Ville',allCities:'Toutes les villes',fuelFilterLabel:'Carburant',allFuels:'Tous',diesel:'Diesel',petrol:'Essence',hybrid:'Hybride',electric:'Électrique',minPriceLabel:'Prix min. (DH)',maxPriceLabel:'Prix max. (DH)',priceAny:'Sans limite',searchButton:'Rechercher',
+    listingsTitle:'Nos annonces',listingsSubtitle:'Des véhicules pour tous les projets et tous les budgets.',resultsCount:'{{count}} annonce(s)',noResults:'Aucune annonce ne correspond à ces critères. Essayez d’élargir votre recherche.',
+    sellerEyebrow:'POUR LES VENDEURS',publishTitle:'Votre voiture mérite d’être remarquée.',publishSubtitle:'Publiez votre annonce en quelques instants et présentez votre véhicule aux acheteurs partout au Maroc.',publishNote:'Ajoutez de belles photos et vos coordonnées WhatsApp pour recevoir des demandes sérieuses.',
+    brandLabel:'Marque',brandPlaceholder:'Ex. BMW, Dacia...',modelLabel:'Modèle',modelPlaceholder:'Ex. Série 3, Logan...',priceLabel:'Prix demandé (DH)',pricePlaceholder:'Ex. 145 000',cityLabel:'Ville',cityPlaceholder:'Ex. Casablanca',fuelLabel:'Carburant',whatsappLabel:'WhatsApp vendeur (facultatif)',whatsappPlaceholder:'Ex. +212 6 12 34 56 78',photoUrlLabel:'Lien de photo (facultatif)',photoUrlPlaceholder:'https://...',
+    uploadTitle:'Ajouter des photos depuis votre appareil',uploadHint:'Jusqu’à 3 photos • optimisées automatiquement',uploadHelp:'Les photos sont enregistrées dans ce navigateur avec votre annonce.',previewPhotoLabel:'Photo {{count}}',clearPhotos:'Effacer les photos sélectionnées',publishButton:'Publier mon annonce',
+    fuelLabelCard:'Carburant',locationLabel:'Maroc',whatsappCta:'Contacter sur WhatsApp',whatsappMessage:'Salam, je suis intéressé(e) par cette annonce :',priceSuffix:'DH',
+    photoPreparing:'Optimisation des photos en cours…',photoReady:'{{count}} photo(s) prête(s) pour la publication.',photoPreviewAlt:'Aperçu de la photo {{count}}',tooManyPhotos:'Vous pouvez ajouter jusqu’à 3 photos par annonce.',photoTypeError:'Veuillez sélectionner uniquement des fichiers image.',photoSizeError:'Chaque photo doit faire moins de 15 Mo.',photoReadError:'Impossible de lire une des photos sélectionnées.',photoFormatError:'Un format de photo n’a pas pu être ouvert par ce navigateur.',photoCanvasError:'Le navigateur ne peut pas optimiser cette photo.',photoCompressedError:'Une photo reste trop volumineuse après optimisation. Choisissez une image plus petite.',photoUrlError:'Veuillez saisir un lien de photo HTTP ou HTTPS valide.',photoTotalError:'Une annonce peut contenir jusqu’à 3 photos au total. Retirez le lien ou une photo.',photoSelectError:'Effacez la sélection ou choisissez d’autres photos.',phoneError:'Saisissez un numéro WhatsApp valide au format international (8 à 15 chiffres).',storageError:'L’annonce n’a pas pu être sauvegardée. Vérifiez le stockage de votre navigateur.',loadError:'Impossible de charger les annonces sauvegardées dans ce navigateur.',published:'Votre annonce a été publiée et sauvegardée.',photosRemoved:'Photos retirées. Vous pouvez aussi utiliser un lien de photo.',footerCopyright:'© 2026 Zakaria Auto · Marketplace automobile au Maroc',footerBack:'Retour aux annonces ↑'
+  },
+  ar:{
+    brandTagline:'سوق السيارات في المغرب',navHome:'الرئيسية',navCars:'الإعلانات',navPublish:'أضف إعلاناً',languageSelector:'اللغة',
+    heroEyebrow:'السيارات، بتجربة مختلفة',heroTitleStart:'اعثر على',heroTitleAccent:'سيارتك القادمة',heroSubtitle:'إعلانات مختارة بعناية لتقود بثقة أينما كنت في المغرب.',heroCta:'اكتشف الإعلانات',
+    searchTitle:'اعثر على السيارة المناسبة',searchHint:'حدّد بحثك باستخدام عوامل التصفية',searchBrandLabel:'العلامة التجارية أو الطراز',searchPlaceholder:'مثال: BMW، كلاس C...',cityFilterLabel:'المدينة',allCities:'جميع المدن',fuelFilterLabel:'نوع الوقود',allFuels:'الكل',diesel:'ديزل',petrol:'بنزين',hybrid:'هجين',electric:'كهربائي',minPriceLabel:'السعر الأدنى (درهم)',maxPriceLabel:'السعر الأقصى (درهم)',priceAny:'بلا حد',searchButton:'ابحث',
+    listingsTitle:'إعلانات السيارات',listingsSubtitle:'سيارات تناسب مختلف احتياجاتك وميزانيتك.',resultsCount:'{{count}} إعلان',noResults:'لا توجد إعلانات تطابق هذه المعايير. جرّب توسيع نطاق البحث.',
+    sellerEyebrow:'للبائعين',publishTitle:'سيارتك تستحق أن يراها الجميع.',publishSubtitle:'انشر إعلانك خلال لحظات واعرض سيارتك على المشترين في جميع أنحاء المغرب.',publishNote:'أضف صوراً واضحة ورقم واتساب لاستقبال استفسارات المشترين.',
+    brandLabel:'العلامة التجارية',brandPlaceholder:'مثال: BMW، داسيا...',modelLabel:'الطراز',modelPlaceholder:'مثال: الفئة 3، لوغان...',priceLabel:'السعر المطلوب (درهم)',pricePlaceholder:'مثال: 145000',cityLabel:'المدينة',cityPlaceholder:'مثال: الدار البيضاء',fuelLabel:'نوع الوقود',whatsappLabel:'واتساب البائع (اختياري)',whatsappPlaceholder:'مثال: +212 6 12 34 56 78',photoUrlLabel:'رابط الصورة (اختياري)',photoUrlPlaceholder:'https://...',
+    uploadTitle:'أضف صوراً من جهازك',uploadHint:'حتى 3 صور • يتم تحسينها تلقائياً',uploadHelp:'تُحفظ الصور في هذا المتصفح مع إعلانك.',previewPhotoLabel:'الصورة {{count}}',clearPhotos:'إزالة الصور المحددة',publishButton:'انشر الإعلان',
+    fuelLabelCard:'الوقود',locationLabel:'المغرب',whatsappCta:'تواصل عبر واتساب',whatsappMessage:'السلام عليكم، أنا مهتم بهذا الإعلان:',priceSuffix:'درهم',
+    photoPreparing:'جارٍ تحسين الصور…',photoReady:'الصور جاهزة للنشر ({{count}}).',photoPreviewAlt:'معاينة الصورة {{count}}',tooManyPhotos:'يمكنك إضافة 3 صور كحد أقصى لكل إعلان.',photoTypeError:'يرجى اختيار ملفات صور فقط.',photoSizeError:'يجب ألا يتجاوز حجم كل صورة 15 ميغابايت.',photoReadError:'تعذرت قراءة إحدى الصور المحددة.',photoFormatError:'تعذر فتح أحد تنسيقات الصور في هذا المتصفح.',photoCanvasError:'تعذر تحسين هذه الصورة في المتصفح.',photoCompressedError:'حجم الصورة كبير بعد التحسين. اختر صورة أصغر.',photoUrlError:'يرجى إدخال رابط صورة صالح يبدأ بـ HTTP أو HTTPS.',photoTotalError:'يمكن للإعلان أن يتضمن 3 صور كحد أقصى. أزل الرابط أو إحدى الصور.',photoSelectError:'أزل الصور المحددة أو اختر صوراً أخرى.',phoneError:'أدخل رقم واتساب صالحاً بالصيغة الدولية (من 8 إلى 15 رقماً).',storageError:'تعذر حفظ الإعلان. تحقق من مساحة التخزين في المتصفح.',loadError:'تعذر تحميل الإعلانات المحفوظة في هذا المتصفح.',published:'تم نشر إعلانك وحفظه بنجاح.',photosRemoved:'تمت إزالة الصور. يمكنك استخدام رابط صورة بدلاً منها.',footerCopyright:'© 2026 زكريا أوتو · سوق السيارات في المغرب',footerBack:'العودة إلى الإعلانات ↑'
+  }
+};
+
+function t(key,values){
+  const dictionary=translations[currentLanguage]||translations.fr;
+  const text=dictionary[key]||translations.fr[key]||key;
+  return text.replace(/\{\{(\w+)\}\}/g,(_,name)=>values&&values[name]!==undefined?values[name]:'');
+}
+
+function setLanguage(language){
+  currentLanguage=language==='ar'?'ar':'fr';
+  document.documentElement.lang=currentLanguage;
+  document.documentElement.dir=currentLanguage==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(element=>{element.textContent=t(element.dataset.i18n);});
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(element=>{element.placeholder=t(element.dataset.i18nPlaceholder);});
+  document.querySelectorAll('[data-i18n-aria-label]').forEach(element=>{element.setAttribute('aria-label',t(element.dataset.i18nAriaLabel));});
+  document.getElementById('langFr').classList.toggle('active',currentLanguage==='fr');
+  document.getElementById('langAr').classList.toggle('active',currentLanguage==='ar');
+  document.getElementById('langFr').setAttribute('aria-pressed',String(currentLanguage==='fr'));
+  document.getElementById('langAr').setAttribute('aria-pressed',String(currentLanguage==='ar'));
+  document.title=currentLanguage==='ar'?'زكريا أوتو | سوق السيارات':'Zakaria Auto | Marketplace automobile';
+  updateCityOptions();
+  filterCars();
+}
+
+function translateFuel(fuel){
+  const keys={Diesel:'diesel',Essence:'petrol',Hybride:'hybrid','Électrique':'electric'};
+  return keys[fuel]?t(keys[fuel]):fuel;
+}
+
+function translateCity(city){
+  const cities={
+    casablanca:{fr:'Casablanca',ar:'الدار البيضاء'},'الدار البيضاء':{fr:'Casablanca',ar:'الدار البيضاء'},
+    rabat:{fr:'Rabat',ar:'الرباط'},'الرباط':{fr:'Rabat',ar:'الرباط'},
+    marrakech:{fr:'Marrakech',ar:'مراكش'},'مراكش':{fr:'Marrakech',ar:'مراكش'},
+    fes:{fr:'Fès',ar:'فاس'},'fès':{fr:'Fès',ar:'فاس'},'فاس':{fr:'Fès',ar:'فاس'},
+    tangier:{fr:'Tanger',ar:'طنجة'},tanger:{fr:'Tanger',ar:'طنجة'},'طنجة':{fr:'Tanger',ar:'طنجة'},
+    agadir:{fr:'Agadir',ar:'أكادير'},'أكادير':{fr:'Agadir',ar:'أكادير'}
+  };
+  const key=String(city||'').trim().toLowerCase();
+  return cities[key]?cities[key][currentLanguage]:city;
+}
+
+function normalizeWhatsAppNumber(value){
+  let digits=String(value||'').replace(/\D/g,'');
+  if(digits.length===10&&digits.charAt(0)==='0') digits='212'+digits.slice(1);
+  return digits;
+}
+
+function formatPrice(price){
+  const locale=currentLanguage==='ar'?'ar-MA':'fr-MA';
+  return new Intl.NumberFormat(locale,{maximumFractionDigits:0}).format(Number(price)||0)+' '+t('priceSuffix');
+}
+
+function updateCityOptions(){
+  const cityFilter=document.getElementById('city');
+  if(!cityFilter) return;
+  const selected=cityFilter.value;
+  while(cityFilter.firstChild) cityFilter.removeChild(cityFilter.firstChild);
+  const allOption=document.createElement('option');
+  allOption.value='';
+  allOption.textContent=t('allCities');
+  cityFilter.appendChild(allOption);
+  Array.from(new Set(allCars.map(car=>String(car.city||'').trim()).filter(Boolean)))
+    .sort((a,b)=>a.localeCompare(b,currentLanguage))
+    .forEach(city=>{
+      const option=document.createElement('option');
+      option.value=city;
+      option.textContent=translateCity(city);
+      cityFilter.appendChild(option);
+    });
+  cityFilter.value=Array.from(cityFilter.options).some(option=>option.value===selected)?selected:'';
+}
+
+function filterCars(){
+  const q=document.getElementById('search').value.toLowerCase().trim();
+  const city=document.getElementById('city').value.toLowerCase();
+  const fuel=document.getElementById('fuelFilter').value;
+  const minValue=document.getElementById('minPrice').value;
+  const maxValue=document.getElementById('maxPrice').value;
+  const minPrice=minValue===''?null:Number(minValue);
+  const maxPrice=maxValue===''?null:Number(maxValue);
+  const matches=allCars.filter(car=>{
+    const text=(String(car.brand||'')+' '+String(car.model||'')).toLowerCase();
+    const carCity=String(car.city||'').toLowerCase();
+    const price=Number(car.price)||0;
+    return (!q||text.includes(q))&&(!city||carCity===city)&&(!fuel||car.fuel===fuel)&&
+      (minPrice===null||price>=minPrice)&&(maxPrice===null||price<=maxPrice);
+  });
+  renderListings(matches);
+}
+
+function createCarCard(car){
+  const card=document.createElement('article');
+  card.className='card';
+  const photos=Array.isArray(car.photos)&&car.photos.length?car.photos:[car.photo||fallbackPhoto];
+  const gallery=document.createElement('div');
+  gallery.className='photo-gallery';
+  const image=document.createElement('img');
+  image.className='gallery-main';
+  image.src=photos[0];
+  image.alt=car.brand+' '+car.model;
+  image.loading='lazy';
+  gallery.appendChild(image);
+  if(photos.length>1){
+    const thumbnails=document.createElement('div');
+    thumbnails.className='photo-thumbnails';
+    photos.forEach((photo,index)=>{
+      const thumbnail=document.createElement('button');
+      thumbnail.type='button';
+      thumbnail.className='photo-thumbnail';
+      thumbnail.setAttribute('aria-label',(currentLanguage==='ar'?'عرض الصورة ':'Afficher la photo ')+(index+1));
+      thumbnail.setAttribute('aria-pressed',String(index===0));
+      const thumbnailImage=document.createElement('img');
+      thumbnailImage.src=photo;
+      thumbnailImage.alt='';
+      thumbnail.appendChild(thumbnailImage);
+      thumbnail.addEventListener('click',()=>{
+        image.src=photo;
+        thumbnailImage.alt='';
+        thumbnails.querySelectorAll('.photo-thumbnail').forEach(button=>{
+          button.setAttribute('aria-pressed',String(button===thumbnail));
+        });
+      });
+      thumbnails.appendChild(thumbnail);
+    });
+    gallery.appendChild(thumbnails);
+  }
+  const info=document.createElement('div');
+  info.className='info';
+  const topLine=document.createElement('div');
+  topLine.className='card-topline';
+  const title=document.createElement('h3');
+  title.textContent=car.brand+' '+car.model;
+  const fuel=document.createElement('span');
+  fuel.className='car-fuel';
+  fuel.textContent=translateFuel(car.fuel||'');
+  topLine.append(title,fuel);
+  const details=document.createElement('p');
+  details.className='car-location';
+  const locationIcon=document.createElement('span');
+  locationIcon.setAttribute('aria-hidden','true');
+  locationIcon.textContent='⌖';
+  const city=document.createElement('span');
+  city.textContent=translateCity(car.city||'');
+  details.append(locationIcon,city);
+  const bottom=document.createElement('div');
+  bottom.className='card-bottom';
+  const price=document.createElement('div');
+  price.className='price';
+  price.textContent=formatPrice(car.price);
+  const contact=document.createElement('a');
+  contact.className='whatsapp-link';
+  contact.target='_blank';
+  contact.rel='noopener noreferrer';
+  contact.setAttribute('aria-label',t('whatsappCta')+' : '+car.brand+' '+car.model);
+  const phone=normalizeWhatsAppNumber(car.whatsapp);
+  const message=t('whatsappMessage')+' '+car.brand+' '+car.model+' ('+formatPrice(car.price)+').';
+  contact.href='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
+  const contactIcon=document.createElement('span');
+  contactIcon.setAttribute('aria-hidden','true');
+  contactIcon.textContent='◉';
+  const contactLabel=document.createElement('span');
+  contactLabel.textContent=t('whatsappCta');
+  contact.append(contactIcon,contactLabel);
+  bottom.append(price,contact);
+  info.append(topLine,details,bottom);
+  card.append(gallery,info);
+  return card;
+}
+
+function renderListings(cars){
+  const list=document.getElementById('carList');
+  if(!list) return;
+  const visibleCars=cars||allCars;
+  while(list.firstChild) list.removeChild(list.firstChild);
+  if(!visibleCars.length){
+    const empty=document.createElement('p');
+    empty.className='empty-results';
+    empty.textContent=t('noResults');
+    list.appendChild(empty);
+  }else{
+    visibleCars.forEach(car=>list.appendChild(createCarCard(car)));
+  }
+  document.getElementById('resultsCount').textContent=t('resultsCount',{count:visibleCars.length});
+}
+function showPhotoPreviews(photos){
+  const preview=document.getElementById('photoPreview');
+  while(preview.firstChild) preview.removeChild(preview.firstChild);
+  photos.forEach((photo,index)=>{
+    const item=document.createElement('div');
+    item.className='preview-item';
+    const image=document.createElement('img');
+    image.src=photo;
+    image.alt=t('photoPreviewAlt',{count:index+1});
+    const label=document.createElement('span');
+    label.textContent=t('previewPhotoLabel',{count:index+1});
+    item.append(image,label);
+    preview.appendChild(item);
+  });
+}
+
+function compressPhoto(file){
+  return new Promise((resolve,reject)=>{
+    if(!file.type||!file.type.startsWith('image/')){
+      reject(new Error(t('photoTypeError')));
+      return;
+    }
+    if(file.size>15*1024*1024){
+      reject(new Error(t('photoSizeError')));
+      return;
+    }
+    const reader=new FileReader();
+    reader.onerror=()=>reject(new Error(t('photoReadError')));
+    reader.onload=()=>{
+      const image=new Image();
+      image.onerror=()=>reject(new Error(t('photoFormatError')));
+      image.onload=()=>{
+        try{
+          const maxDimension=1400;
+          const scale=Math.min(1,maxDimension/Math.max(image.naturalWidth,image.naturalHeight));
+          const canvas=document.createElement('canvas');
+          canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));
+          canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
+          const context=canvas.getContext('2d');
+          if(!context) throw new Error(t('photoCanvasError'));
+          context.fillStyle='#fff';
+          context.fillRect(0,0,canvas.width,canvas.height);
+          context.drawImage(image,0,0,canvas.width,canvas.height);
+          let quality=.82;
+          let dataUrl=canvas.toDataURL('image/jpeg',quality);
+          while(dataUrl.length>800000&&quality>.52){
+            quality-=.1;
+            dataUrl=canvas.toDataURL('image/jpeg',quality);
+          }
+          if(dataUrl.length>800000){
+            reject(new Error(t('photoCompressedError')));
+            return;
+          }
+          resolve(dataUrl);
+        }catch(error){
+          reject(error);
+        }
+      };
+      image.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function loadListings(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(storageKey)||'[]');
+    if(!Array.isArray(saved)) throw new Error('Format d’annonces invalide.');
+    allCars=featuredCars.concat(saved);
+    updateCityOptions();
+    filterCars();
+  }catch(error){
+    formMessage.textContent=t('loadError');
+    console.error('Erreur de chargement des annonces :',error);
+  }
+}
+
+const photoInput=document.getElementById('photoFiles');
+const publishButton=document.getElementById('publishButton');
+const photoControls=document.getElementById('photoControls');
+const formMessage=document.getElementById('formMessage');
+
+photoInput.addEventListener('change',()=>{
+  const selectionId=++photoSelectionId;
+  const files=Array.from(photoInput.files||[]);
+  uploadedPhotos=[];
+  photoError='';
+  showPhotoPreviews([]);
+  photoControls.hidden=true;
+  if(!files.length){
+    publishButton.disabled=false;
+    formMessage.textContent='';
+    return;
+  }
+  if(files.length>maxPhotos){
+    photoError=t('tooManyPhotos');
+    photoInput.value='';
+    photoControls.hidden=false;
+    formMessage.textContent=photoError;
+    publishButton.disabled=false;
+    return;
+  }
+  publishButton.disabled=true;
+  formMessage.textContent=t('photoPreparing');
+  files.reduce((photosPromise,file)=>photosPromise.then(photos=>compressPhoto(file).then(photo=>{
+    photos.push(photo);
+    return photos;
+  })),Promise.resolve([])).then(photos=>{
+    if(selectionId!==photoSelectionId) return;
+    uploadedPhotos=photos;
+    showPhotoPreviews(photos);
+    photoControls.hidden=false;
+    formMessage.textContent=t('photoReady',{count:photos.length});
+  }).catch(error=>{
+    if(selectionId!==photoSelectionId) return;
+    photoError=error.message;
+    photoInput.value='';
+    photoControls.hidden=false;
+    formMessage.textContent=photoError;
+  }).finally(()=>{
+    if(selectionId===photoSelectionId) publishButton.disabled=false;
+  });
+});
+
+document.getElementById('clearPhotos').addEventListener('click',()=>{
+  photoSelectionId++;
+  photoInput.value='';
+  uploadedPhotos=[];
+  photoError='';
+  showPhotoPreviews([]);
+  photoControls.hidden=true;
+  publishButton.disabled=false;
+  formMessage.textContent=t('photosRemoved');
+});
+
+document.getElementById('carForm').addEventListener('submit',event=>{
+  event.preventDefault();
+  const message=formMessage;
+  if(photoError){
+    message.textContent=photoError+' '+t('photoSelectError');
+    return;
+  }
+  const photoValue=document.getElementById('photo').value.trim();
+  let linkedPhoto='';
+  if(photoValue){
+    try{
+      const parsedPhoto=new URL(photoValue);
+      if(parsedPhoto.protocol!=='https:'&&parsedPhoto.protocol!=='http:') throw new Error('URL de photo non autorisée.');
+      linkedPhoto=parsedPhoto.href;
+    }catch(error){
+      message.textContent=t('photoUrlError');
+      return;
+    }
+  }
+  if(uploadedPhotos.length+(linkedPhoto?1:0)>maxPhotos){
+    message.textContent=t('photoTotalError');
+    return;
+  }
+  const whatsapp=document.getElementById('whatsapp').value.trim();
+  const whatsappDigits=normalizeWhatsAppNumber(whatsapp);
+  if(whatsapp&& (whatsappDigits.length<8||whatsappDigits.length>15)){
+    message.textContent=t('phoneError');
+    return;
+  }
+  const photos=uploadedPhotos.slice();
+  if(linkedPhoto) photos.push(linkedPhoto);
+  if(!photos.length) photos.push(fallbackPhoto);
+  const car={
+    brand:document.getElementById('brand').value.trim(),
+    model:document.getElementById('model').value.trim(),
+    price:Number(document.getElementById('price').value),
+    city:document.getElementById('cityName').value.trim(),
+    fuel:document.getElementById('fuel').value,
+    whatsapp:whatsappDigits,
+    photo:photos[0],
+    photos
+  };
+  try{
+    const saved=JSON.parse(localStorage.getItem(storageKey)||'[]');
+    if(!Array.isArray(saved)) throw new Error('Format d’annonces invalide.');
+    saved.push(car);
+    localStorage.setItem(storageKey,JSON.stringify(saved));
+  }catch(error){
+    message.textContent=t('storageError');
+    console.error('Erreur de sauvegarde de l’annonce :',error);
+    return;
+  }
+  allCars.push(car);
+  updateCityOptions();
+  event.currentTarget.reset();
+  uploadedPhotos=[];
+  photoError='';
+  showPhotoPreviews([]);
+  photoControls.hidden=true;
+  document.getElementById('search').value='';
+  document.getElementById('city').value='';
+  document.getElementById('fuelFilter').value='';
+  document.getElementById('minPrice').value='';
+  document.getElementById('maxPrice').value='';
+  message.textContent=t('published');
+  filterCars();
+});
+
+document.getElementById('langFr').addEventListener('click',()=>setLanguage('fr'));
+document.getElementById('langAr').addEventListener('click',()=>setLanguage('ar'));
+['search','city','fuelFilter','minPrice','maxPrice'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',filterCars);
+  document.getElementById(id).addEventListener('change',filterCars);
+});
+setLanguage('fr');
+loadListings();
+</script>
+</body>
+</html>
